@@ -1,0 +1,43 @@
+PASS CFG-01 环境变量与 .env.example 一一对应，共 7 项
+FAIL CFG-02 环境变量 DATABASE_PASSWORD 为空
+PASS CFG-03 无占位值
+PASS CFG-04 DEBUG 已关闭（DEBUG=false）
+PASS CFG-05 日志级别为 INFO
+FAIL KEY-01 DATABASE_PASSWORD 为空
+PASS KEY-02 JWT_SECRET 为生产专用，与试运行不同
+PASS KEY-03 OBJECT_STORAGE_ACCESS_KEY 为生产专用，与试运行不同
+PASS KEY-04 扫描 scan-clean 未发现密钥
+PASS CRT-01 workbench.example.test 证书剩余 364 天，不少于 30 天
+PASS CRT-02 api.example.test 证书剩余 364 天，不少于 30 天
+PASS CRT-03 www.example.test 证书剩余 364 天，不少于 30 天
+PASS CRT-04 mp.example.test 证书剩余 364 天，不少于 30 天
+PASS CRT-05 全部 4 个域名已开启 HSTS
+PASS CRT-06 小程序合法域名已配置：api.example.test,mp.example.test
+PASS DB-01 PostgreSQL 版本为 16.4
+PASS DB-02 pgvector 扩展版本为 0.7.0
+PASS DB-03 Alembic 版本为 head
+PASS DB-04 连接池上限为 50，不超过 100
+PASS DB-05 慢查询日志已开启
+PASS CAP-01 CPU 已用 35%，余量不少于 40%
+PASS CAP-02 内存已用 45%，余量不少于 40%
+PASS CAP-03 磁盘余量为 55%，不少于 40%
+PASS CAP-04 存储按 100 家 x 10 联系人 x 3 倍冗余估算需 61440000 字节，可用 10737418240 字节
+PASS BKP-01 自动备份策略已启用
+PASS BKP-02 最近一次恢复演练成功
+PASS BKP-03 备份保留期为 30 天
+PASS SEC-01 安全组对公网只开放 443
+PASS SEC-02 管理端口 [22, 5432, 6379, 8080] 均未对公网开放
+PASS SEC-03 对象存储桶非公开
+SKIP CFG-06 需人工核验：各服务 .env.example 与部署清单逐一核对
+SKIP KEY-05 需人工核验：用开源扫描工具跑镜像层并附报告
+SKIP KEY-06 需人工核验：密钥轮换记录完整
+SKIP DB-06 需人工核验：只读账号无写权限
+SKIP CAP-05 需人工核验：磁盘增长趋势可支撑试运行期
+SKIP CAP-06 需人工核验：峰值并发连接数在池上限内，需压测报告
+SKIP BKP-04 需人工核验：备份文件可读且异地存放
+SKIP BKP-05 需人工核验：备份告警通道畅通
+SKIP BKP-06 需人工核验：恢复演练记录已归档
+SKIP SEC-04 需人工核验：管理后台仅内网或白名单访问
+SKIP SEC-05 需人工核验：依赖无已知高危漏洞，需依赖扫描报告
+SKIP SEC-06 需人工核验：审计日志已开启
+SUMMARY: 28 PASS, 2 FAIL, 12 SKIP

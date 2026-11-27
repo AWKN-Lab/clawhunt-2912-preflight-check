@@ -1,0 +1,7 @@
+A 相：原样跑 AC3 测试（应通过）
+3 passed in 1.19s
+B 相：禁用空变量 FAIL 后跑 AC3 测试（应失败）
+2 failed, 1 passed in 1.10s
+C 相：变异前后 20 天测试证书 SHA256 一致：True
+  expiring-cert SHA256: 512c6ac843d7ea640538710ee70a1cabfc8c51d13ee8e820c3db89a946e79b8a
+MUTATION CHECK: PASS
